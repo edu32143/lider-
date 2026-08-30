@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Frequência+</title>
+<style>
+/* =====================================================================
+   FREQUÊNCIA+ — estilos (tudo em um arquivo só)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:            #F5F6F8;
+  --surface:       #FFFFFF;
+  --surface-2:     #FBFBFD;
+  --border:        #E3E6EC;
+  --text:          #171A21;
+  --text-soft:     #5B6472;
+  --text-faint:    #8992A1;
+  --accent:        #3E5C9A;
+  --accent-hover:  #32497D;
+  --accent-soft:   #E9EDF7;
+  --focus-ring:    rgba(62, 92, 154, 0.35);
+  --danger:        #C0362C;
+  --danger-hover:  #9E2B23;
+  --shadow:        0 1px 2px rgba(23, 26, 33, 0.04), 0 8px 24px rgba(23, 26, 33, 0.06);
+
+  --regular:      #1C8A4E;
+  --regular-bg:   #E7F6EC;
+  --atencao:      #A9760B;
+  --atencao-bg:   #FBF1DA;
+  --alerta:       #C15A17;
+  --alerta-bg:    #FCEBDD;
+  --critica:      #C1352B;
+  --critica-bg:   #FBE7E5;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --font-display: 'Sora', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+[data-theme="dark"]{
+  --bg:            #12141A;
+  --surface:       #1B1E26;
+  --surface-2:     #20232C;
+  --border:        #2C3039;
+  --text:          #EDEFF3;
+  --text-soft:     #A7AEBB;
+  --text-faint:    #757D8C;
+  --accent:        #7C97DB;
+  --accent-hover:  #97AEE5;
+  --accent-soft:   #232B41;
+  --focus-ring:    rgba(124, 151, 219, 0.35);
+  --danger:        #E17167;
+  --danger-hover:  #E88880;
+  --shadow:        0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  --regular:      #4FCB84;
+  --regular-bg:   #17301F;
+  --atencao:      #E3B347;
+  --atencao-bg:   #33290F;
+  --alerta:       #ED9257;
+  --alerta-bg:    #37220F;
+  --critica:      #F08A80;
+  --critica-bg:   #3A1917;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+h1, h2, h3, .display{
+  font-family: var(--font-display);
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+a{ color: var(--accent); }
+
+button, input, select, textarea{
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button{ cursor: pointer; }
+
+:focus-visible{
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::placeholder{ color: var(--text-faint); }
+
+.hidden{ display: none !important; }
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label{
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.field input,
+.field select,
+.field textarea{
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+  outline: none;
+}
+
+.field textarea{ resize: vertical; min-height: 72px; }
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color .15s ease, border-color .15s ease, transform .05s ease;
+  white-space: nowrap;
+}
+
+.btn:active{ transform: translateY(1px); }
+
+.btn-primary{ background: var(--accent); color: #fff; }
+.btn-primary:hover{ background: var(--accent-hover); }
+.btn-primary:disabled{ opacity: .6; cursor: not-allowed; }
+
+.btn-ghost{ background: transparent; border-color: var(--border); color: var(--text); }
+.btn-ghost:hover{ background: var(--surface-2); }
+
+.btn-danger{ background: transparent; border-color: var(--border); color: var(--danger); }
+.btn-danger:hover{ background: var(--critica-bg); border-color: var(--danger); }
+
+.btn-icon{
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  line-height: 1;
+}
+.btn-icon:hover{ background: var(--surface-2); color: var(--text); }
+
+.theme-toggle{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.theme-toggle button{ background: none; border: none; font-size: 16px; color: inherit; padding: 0; }
+
+#toast-container{
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+.toast{
+  min-width: 260px;
+  max-width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  animation: toast-in .18s ease-out;
+}
+.toast.success{ border-left-color: var(--regular); }
+.toast.error{ border-left-color: var(--danger); }
+@keyframes toast-in{
+  from{ opacity: 0; transform: translateY(-6px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* LOGIN */
+.login-shell{ min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+
+.login-brand{
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255,255,255,.08), transparent 45%),
+    linear-gradient(155deg, #223151, #1A2338 65%, #171E30);
+  color: #EEF1F8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px;
+}
+.login-brand .mark{ display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.login-brand .mark .dot{ width: 10px; height: 10px; border-radius: 50%; background: var(--regular); box-shadow: 0 0 0 4px rgba(79, 203, 132, .18); }
+.login-brand h1{ font-size: 34px; line-height: 1.25; max-width: 380px; font-weight: 600; }
+.login-brand p{ max-width: 380px; color: #BFC8DC; font-size: 15px; }
+.login-brand .legend{ display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: #C7CEE0; }
+.login-brand .legend span{ display: inline-flex; align-items: center; gap: 7px; }
+.legend .swatch{ width: 9px; height: 9px; border-radius: 3px; }
+
+.login-panel{ display: flex; align-items: center; justify-content: center; background: var(--bg); padding: 32px; position: relative; }
+
+.login-card{
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow);
+}
+.login-card h2{ font-size: 22px; margin-bottom: 6px; }
+.login-card .sub{ color: var(--text-soft); font-size: 14px; margin-bottom: 26px; }
+.login-card form{ display: flex; flex-direction: column; gap: 16px; }
+
+.login-error{
+  display: none;
+  background: var(--critica-bg);
+  color: var(--critica);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13.5px;
+}
+.login-error.show{ display: block; }
+
+.login-panel .theme-toggle{ position: absolute; top: 24px; right: 24px; }
+
+@media (max-width: 860px){
+  .login-shell{ grid-template-columns: 1fr; }
+  .login-brand{ display: none; }
+}
+
+/* TOPBAR */
+.topbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar .brand{ display: flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.topbar .brand .dot{ width: 9px; height: 9px; border-radius: 50%; background: var(--regular); }
+.topbar .who{ display: flex; align-items: center; gap: 16px; }
+.topbar .who .name{ font-size: 14px; color: var(--text-soft); }
+.topbar .who .name strong{ color: var(--text); }
+
+.page{ max-width: 1100px; margin: 0 auto; padding: 36px 32px 64px; }
+
+/* PAINEL DO USUÁRIO */
+.user-page{ max-width: 640px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 22px; }
+.welcome h1{ font-size: 26px; margin-bottom: 4px; }
+.welcome p{ color: var(--text-soft); margin: 0; }
+
+.status-card{
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  box-shadow: var(--shadow);
+}
+.status-card .icon{ width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.status-card h2{ font-size: 22px; }
+.status-card .msg{ color: var(--text-soft); font-size: 15px; max-width: 380px; }
+
+.status-card.regular .icon{ background: var(--regular-bg); color: var(--regular); }
+.status-card.regular h2{ color: var(--regular); }
+.status-card.atencao .icon{ background: var(--atencao-bg); color: var(--atencao); }
+.status-card.atencao h2{ color: var(--atencao); }
+.status-card.alerta .icon{ background: var(--alerta-bg); color: var(--alerta); }
+.status-card.alerta h2{ color: var(--alerta); }
+.status-card.critica .icon{ background: var(--critica-bg); color: var(--critica); }
+.status-card.critica h2{ color: var(--critica); }
+
+.info-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.info-box{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 20px; }
+.info-box .label{ font-size: 12.5px; color: var(--text-faint); font-weight: 600; margin-bottom: 6px; }
+.info-box .value{ font-size: 14.5px; color: var(--text); }
+
+@media (max-width: 560px){ .info-grid{ grid-template-columns: 1fr; } }
+
+/* DASHBOARD ADMIN */
+.summary-row{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 28px; }
+.summary-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+.summary-card .top{ display: flex; align-items: center; justify-content: space-between; }
+.summary-card .icon{ width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.summary-card .count{ font-family: var(--font-display); font-size: 26px; font-weight: 700; }
+.summary-card .label{ font-size: 13px; color: var(--text-soft); }
+
+.summary-card.total .icon{ background: var(--accent-soft); color: var(--accent); }
+.summary-card.regular .icon{ background: var(--regular-bg); color: var(--regular); }
+.summary-card.atencao .icon{ background: var(--atencao-bg); color: var(--atencao); }
+.summary-card.alerta .icon{ background: var(--alerta-bg); color: var(--alerta); }
+.summary-card.critica .icon{ background: var(--critica-bg); color: var(--critica); }
+
+@media (max-width: 900px){ .summary-row{ grid-template-columns: repeat(2, 1fr); } }
+
+.toolbar{ display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.toolbar .search{ flex: 1; min-width: 220px; position: relative; }
+.toolbar .search input{ width: 100%; padding: 10px 12px 10px 36px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); }
+.toolbar .search .icn{ position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-faint); }
+.toolbar select{ border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm); padding: 10px 12px; }
+
+.table-card{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+table{ width: 100%; border-collapse: collapse; }
+thead th{ text-align: left; font-size: 12.5px; font-weight: 600; color: var(--text-faint); padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+tbody td{ padding: 14px 20px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+tbody tr:last-child td{ border-bottom: none; }
+tbody tr:hover{ background: var(--surface-2); }
+
+.person{ display: flex; flex-direction: column; gap: 2px; }
+.person .username{ font-size: 12.5px; color: var(--text-faint); }
+
+.badge{ display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.badge .dot{ width: 7px; height: 7px; border-radius: 50%; }
+.badge.regular{ background: var(--regular-bg); color: var(--regular); }
+.badge.regular .dot{ background: var(--regular); }
+.badge.atencao{ background: var(--atencao-bg); color: var(--atencao); }
+.badge.atencao .dot{ background: var(--atencao); }
+.badge.alerta{ background: var(--alerta-bg); color: var(--alerta); }
+.badge.alerta .dot{ background: var(--alerta); }
+.badge.critica{ background: var(--critica-bg); color: var(--critica); }
+.badge.critica .dot{ background: var(--critica); }
+
+.row-actions{ display: flex; gap: 8px; }
+
+.empty-state{ padding: 60px 20px; text-align: center; color: var(--text-soft); }
+.empty-state .big{ font-size: 30px; margin-bottom: 8px; }
+
+/* MODAL */
+.modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, .45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+.modal-backdrop.open{ display: flex; }
+
+.modal{
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 28px 24px;
+  box-shadow: var(--shadow);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3{ font-size: 19px; margin-bottom: 4px; }
+.modal .sub{ color: var(--text-soft); font-size: 13.5px; margin-bottom: 20px; }
+.modal form{ display: flex; flex-direction: column; gap: 14px; }
+.modal .two-col{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modal .actions{ display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+.hint{ font-size: 12.5px; color: var(--text-faint); }
+
+.confirm-modal .modal{ max-width: 380px; text-align: center; }
+.confirm-modal .icon-warn{
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--critica-bg); color: var(--critica);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin: 0 auto 14px;
+}
+.confirm-modal .actions{ justify-content: center; margin-top: 18px; }
+
+.loading-row td{ text-align: center; color: var(--text-faint); padding: 40px 0; }
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     TELA DE LOGIN
+     ===================================================================== -->
+<div id="view-login" class="login-shell">
+
+  <aside class="login-brand">
+    <div class="mark"><span class="dot"></span> Frequência+</div>
+
+    <div>
+      <h1>Acompanhe sua situação de frequência num só lugar.</h1>
+      <p>Cada pessoa vê apenas a própria situação. A administração acompanha o grupo todo, com privacidade para todos.</p>
+    </div>
+
+    <div class="legend">
+      <span><span class="swatch" style="background:#4FCB84"></span> Regular</span>
+      <span><span class="swatch" style="background:#E3B347"></span> Atenção</span>
+      <span><span class="swatch" style="background:#ED9257"></span> Alerta</span>
+      <span><span class="swatch" style="background:#F08A80"></span> Crítica</span>
+    </div>
+  </aside>
+
+  <div class="login-panel">
+    <div class="theme-toggle">
+      <button type="button" data-theme-toggle data-theme-icon aria-label="Alternar tema">🌙</button>
+    </div>
+
+    <div class="login-card">
+      <h2>Entrar</h2>
+      <p class="sub">Use o usuário e a senha fornecidos pela administração.</p>
+
+      <div id="login-error" class="login-error"></div>
+
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" name="username" placeholder="seu.usuario" required autofocus />
+        </div>
+        <div class="field">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-entrar" style="margin-top:6px;">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<!-- =====================================================================
+     PAINEL DO USUÁRIO
+     ===================================================================== -->
+<div id="view-usuario" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Frequência+</div>
+    <div class="who">
+      <div class="theme-toggle">
+        <button type="button" data-theme-toggle data-theme-icon aria-label="Alternar tema">🌙</button>
+      </div>
+      <span class="name" id="topbar-nome-usuario"></span>
+      <button class="btn btn-ghost" data-logout>Sair</button>
+    </div>
+  </header>
+
+  <main class="user-page">
+    <div class="welcome">
+      <h1 id="saudacao">Olá!</h1>
+      <p>Aqui está a sua situação de frequência atualizada.</p>
+    </div>
+
+    <div id="status-card" class="status-card">
+      <div class="icon" id="status-icon">•</div>
+      <h2 id="status-titulo">Carregando...</h2>
+      <p class="msg" id="status-mensagem"></p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="label">Observação da administração</div>
+        <div class="value" id="info-observacao">—</div>
+      </div>
+      <div class="info-box">
+        <div class="label">Última atualização</div>
+        <div class="value" id="info-atualizacao">—</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- =====================================================================
+     PAINEL ADMINISTRATIVO
+     ===================================================================== -->
+<div id="view-admin" class="hidden">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Frequência+</div>
+    <div class="who">
+      <div class="theme-toggle">
+        <button type="button" data-theme-toggle data-theme-icon aria-label="Alternar tema">🌙</button>
+      </div>
+      <span class="name" id="topbar-nome-admin"></span>
+      <button class="btn btn-ghost" data-logout>Sair</button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="summary-row">
+      <div class="summary-card total">
+        <div class="top"><div class="icon">👥</div></div>
+        <div class="count" id="sum-total">—</div>
+        <div class="label">Total de pessoas</div>
+      </div>
+      <div class="summary-card regular">
+        <div class="top"><div class="icon">🟢</div></div>
+        <div class="count" id="sum-regular">—</div>
+        <div class="label">Regular</div>
+      </div>
+      <div class="summary-card atencao">
+        <div class="top"><div class="icon">🟡</div></div>
+        <div class="count" id="sum-atencao">—</div>
+        <div class="label">Atenção</div>
+      </div>
+      <div class="summary-card alerta">
+        <div class="top"><div class="icon">🟠</div></div>
+        <div class="count" id="sum-alerta">—</div>
+        <div class="label">Alerta</div>
+      </div>
+      <div class="summary-card critica">
+        <div class="top"><div class="icon">🔴</div></div>
+        <div class="count" id="sum-critica">—</div>
+        <div class="label">Crítica</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search">
+        <span class="icn">🔎</span>
+        <input type="text" id="busca" placeholder="Pesquisar por nome..." />
+      </div>
+      <select id="filtro-status">
+        <option value="">Todas as situações</option>
+        <option value="regular">🟢 Regular</option>
+        <option value="atencao">🟡 Atenção</option>
+        <option value="alerta">🟠 Alerta</option>
+        <option value="critica">🔴 Crítica</option>
+      </select>
+      <button class="btn btn-primary" id="btn-novo">+ Novo usuário</button>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Situação</th>
+            <th>Última atualização</th>
+            <th style="width:110px;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-corpo">
+          <tr class="loading-row"><td colspan="4">Carregando usuários...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- Modal: criar / editar usuário -->
+  <div class="modal-backdrop" id="modal-usuario">
+    <div class="modal">
+      <h3 id="modal-titulo">Novo usuário</h3>
+      <p class="sub" id="modal-sub">Preencha os dados abaixo para cadastrar uma nova pessoa.</p>
+
+      <form id="form-usuario">
+        <input type="hidden" id="f-id" />
+
+        <div class="field">
+          <label for="f-nome">Nome completo</label>
+          <input type="text" id="f-nome" required placeholder="Ex: Ana Souza" />
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="f-username">Usuário (login)</label>
+            <input type="text" id="f-username" required placeholder="ana.souza" />
+          </div>
+          <div class="field">
+            <label for="f-senha">Senha</label>
+            <input type="password" id="f-senha" placeholder="••••••••" />
+          </div>
+        </div>
+        <p class="hint" id="hint-senha">Mínimo de 4 caracteres.</p>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="f-tipo">Tipo de acesso</label>
+            <select id="f-tipo">
+              <option value="usuario">Usuário</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-status">Situação</label>
+            <select id="f-status">
+              <option value="regular">🟢 Regular</option>
+              <option value="atencao">🟡 Atenção</option>
+              <option value="alerta">🟠 Alerta</option>
+              <option value="critica">🔴 Crítica</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-observacao">Observação (visível para a pessoa)</label>
+          <textarea id="f-observacao" placeholder="Opcional"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancelar-usuario">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-salvar-usuario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: confirmar exclusão -->
+  <div class="modal-backdrop confirm-modal" id="modal-excluir">
+    <div class="modal">
+      <div class="icon-warn">🗑️</div>
+      <h3>Excluir usuário?</h3>
+      <p class="sub">Tem certeza que deseja excluir <strong id="excluir-nome"></strong>? Essa ação não pode ser desfeita.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancelar-excluir">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-confirmar-excluir">Excluir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// =====================================================================
+// CONEXÃO COM O SUPABASE
+// Chave pública (publishable/anon) — feita para ficar no navegador.
+// Todo acesso sensível é protegido no banco (RLS + funções
+// security definer no schema.sql), então essa chave sozinha não
+// permite ler ou alterar dados de ninguém.
+// =====================================================================
+const SUPABASE_URL = "https://jvdjhfjakfnlmkdssevr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Q0ShYnwLo3jkTwVuhd_MUw_d321w6DC";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// =====================================================================
+// SESSÃO, TEMA E TOASTS
+// =====================================================================
+const SESSION_KEY = "frequencia_plus_sessao";
+const THEME_KEY = "frequencia_plus_tema";
+
+const Sessao = {
+  salvar({ token, id, nome, tipo }) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ token, id, nome, tipo }));
+  },
+  obter() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  },
+  limpar() {
+    localStorage.removeItem(SESSION_KEY);
+  },
+};
+
+async function fazerLogout() {
+  const s = Sessao.obter();
+  if (s && s.token) {
+    try {
+      await supabaseClient.rpc("fn_logout", { p_token: s.token });
+    } catch (e) { /* mesmo se falhar no servidor, saímos localmente */ }
+  }
+  Sessao.limpar();
+  mostrarView("login");
+}
+
+function aplicarTemaSalvo() {
+  const salvo = localStorage.getItem(THEME_KEY);
+  const preferido = salvo || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", preferido);
+}
+
+function alternarTema() {
+  const atual = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", atual);
+  localStorage.setItem(THEME_KEY, atual);
+  atualizarIconeTema();
+}
+
+function atualizarIconeTema() {
+  const atual = document.documentElement.getAttribute("data-theme");
+  document.querySelectorAll("[data-theme-icon]").forEach((el) => {
+    el.textContent = atual === "dark" ? "☀️" : "🌙";
+  });
+}
+
+function mostrarToast(mensagem, tipo = "success") {
+  let container = document.getElementById("toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "toast-container";
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement("div");
+  toast.className = `toast ${tipo}`;
+  toast.textContent = mensagem;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 4200);
+}
+
+function mensagemDeErro(err, padrao) {
+  if (!err) return padrao;
+  return err.message || err.details || padrao;
+}
+
+const SITUACOES = {
+  regular: { rotulo: "Regular", icone: "🟢", mensagem: "Sua situação de frequência está regular." },
+  atencao: { rotulo: "Atenção", icone: "🟡", mensagem: "Sua frequência precisa de mais atenção." },
+  alerta: { rotulo: "Alerta", icone: "🟠", mensagem: "Sua situação de frequência requer atenção." },
+  critica: { rotulo: "Crítica", icone: "🔴", mensagem: "Procure a administração para verificar sua situação." },
+};
+
+function formatarData(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str == null ? "" : String(str);
+  return div.innerHTML;
+}
+function escapeAttr(str) {
+  return String(str == null ? "" : str).replace(/"/g, "&quot;");
+}
+
+// =====================================================================
+// ROTEAMENTO ENTRE TELAS (tudo em uma única página)
+// =====================================================================
+function mostrarView(nome) {
+  document.getElementById("view-login").classList.toggle("hidden", nome !== "login");
+  document.getElementById("view-usuario").classList.toggle("hidden", nome !== "usuario");
+  document.getElementById("view-admin").classList.toggle("hidden", nome !== "admin");
+}
+
+// =====================================================================
+// LOGIN
+// =====================================================================
+function initLogin() {
+  const form = document.getElementById("login-form");
+  const erroBox = document.getElementById("login-error");
+  const btn = document.getElementById("btn-entrar");
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    erroBox.classList.remove("show");
+
+    const username = document.getElementById("username").value.trim();
+    const senha = document.getElementById("senha").value;
+    if (!username || !senha) return;
+
+    btn.disabled = true;
+    btn.textContent = "Entrando...";
+
+    const { data, error } = await supabaseClient.rpc("fn_login", { p_username: username, p_senha: senha });
+
+    btn.disabled = false;
+    btn.textContent = "Entrar";
+
+    if (error || !data || data.length === 0) {
+      erroBox.textContent = "Usuário ou senha inválidos.";
+      erroBox.classList.add("show");
+      return;
+    }
+
+    const registro = data[0];
+    Sessao.salvar({ token: registro.token, id: registro.id, nome: registro.nome, tipo: registro.tipo });
+    document.getElementById("login-form").reset();
+
+    if (registro.tipo === "admin") {
+      await entrarComoAdmin();
+    } else {
+      await entrarComoUsuario();
+    }
+  });
+}
+
+// =====================================================================
+// PAINEL DO USUÁRIO
+// =====================================================================
+async function entrarComoUsuario() {
+  const sessao = Sessao.obter();
+  if (!sessao) return mostrarView("login");
+
+  mostrarView("usuario");
+  document.getElementById("topbar-nome-usuario").innerHTML = `Olá, <strong>${escapeHtml(sessao.nome)}</strong>`;
+
+  const { data, error } = await supabaseClient.rpc("fn_minha_situacao", { p_token: sessao.token });
+
+  if (error || !data || data.length === 0) {
+    mostrarToast(mensagemDeErro(error, "Não foi possível carregar sua situação."), "error");
+    if (error && /sessão/i.test(error.message || "")) {
+      Sessao.limpar();
+      setTimeout(() => mostrarView("login"), 1200);
+    }
+    return;
+  }
+
+  const info = data[0];
+  const situacao = SITUACOES[info.status] || SITUACOES.regular;
+
+  document.getElementById("saudacao").textContent = `Olá, ${info.nome.split(" ")[0]}!`;
+
+  const card = document.getElementById("status-card");
+  card.classList.remove("regular", "atencao", "alerta", "critica");
+  card.classList.add(info.status);
+  document.getElementById("status-icon").textContent = situacao.icone;
+  document.getElementById("status-titulo").textContent = situacao.rotulo;
+  document.getElementById("status-mensagem").textContent = situacao.mensagem;
+
+  document.getElementById("info-observacao").textContent = info.observacao || "Nenhuma observação registrada.";
+  document.getElementById("info-atualizacao").textContent = formatarData(info.atualizado_em);
+}
+
+// =====================================================================
+// PAINEL ADMINISTRATIVO
+// =====================================================================
+let adminInicializado = false;
+
+async function entrarComoAdmin() {
+  const sessao = Sessao.obter();
+  if (!sessao || sessao.tipo !== "admin") return mostrarView("login");
+
+  mostrarView("admin");
+  document.getElementById("topbar-nome-admin").innerHTML = `Olá, <strong>${escapeHtml(sessao.nome)}</strong> (admin)`;
+
+  if (!adminInicializado) {
+    adminInicializado = true;
+    initAdminEventos(sessao);
+  }
+
+  await Promise.all([carregarResumo(sessao), carregarLista(sessao)]);
+}
+
+function initAdminEventos(sessao) {
+  const buscaInput = document.getElementById("busca");
+  const filtroStatus = document.getElementById("filtro-status");
+  const modalUsuario = document.getElementById("modal-usuario");
+  const formUsuario = document.getElementById("form-usuario");
+  const modalExcluir = document.getElementById("modal-excluir");
+
+  let buscaTimeout = null;
+
+  document.getElementById("btn-novo").addEventListener("click", abrirModalCriar);
+  document.getElementById("btn-cancelar-usuario").addEventListener("click", fecharModalUsuario);
+  formUsuario.addEventListener("submit", (ev) => salvarUsuario(ev, sessao));
+
+  document.getElementById("btn-cancelar-excluir").addEventListener("click", fecharModalExcluir);
+  document.getElementById("btn-confirmar-excluir").addEventListener("click", () => confirmarExclusao(sessao));
+
+  buscaInput.addEventListener("input", () => {
+    clearTimeout(buscaTimeout);
+    buscaTimeout = setTimeout(() => carregarLista(sessao), 300);
+  });
+  filtroStatus.addEventListener("change", () => carregarLista(sessao));
+
+  [modalUsuario, modalExcluir].forEach((el) => {
+    el.addEventListener("click", (ev) => {
+      if (ev.target === el) el.classList.remove("open");
+    });
+  });
+}
+
+async function carregarResumo(sessao) {
+  const { data, error } = await supabaseClient.rpc("fn_admin_resumo", { p_token: sessao.token });
+  if (error) return tratarErroSessao(error);
+  const r = (data && data[0]) || { total: 0, regular: 0, atencao: 0, alerta: 0, critica: 0 };
+  document.getElementById("sum-total").textContent = r.total;
+  document.getElementById("sum-regular").textContent = r.regular;
+  document.getElementById("sum-atencao").textContent = r.atencao;
+  document.getElementById("sum-alerta").textContent = r.alerta;
+  document.getElementById("sum-critica").textContent = r.critica;
+}
+
+async function carregarLista(sessao) {
+  const buscaInput = document.getElementById("busca");
+  const filtroStatus = document.getElementById("filtro-status");
+  const tabelaCorpo = document.getElementById("tabela-corpo");
+
+  const { data, error } = await supabaseClient.rpc("fn_admin_listar_usuarios", {
+    p_token: sessao.token,
+    p_busca: buscaInput.value.trim() || null,
+    p_status: filtroStatus.value || null,
+  });
+
+  if (error) return tratarErroSessao(error);
+
+  if (!data || data.length === 0) {
+    tabelaCorpo.innerHTML = `
+      <tr><td colspan="4">
+        <div class="empty-state">
+          <div class="big">🔍</div>
+          Nenhuma pessoa encontrada com esse filtro.
+        </div>
+      </td></tr>`;
+    return;
+  }
+
+  tabelaCorpo.innerHTML = data.map(linhaTabela).join("");
+
+  tabelaCorpo.querySelectorAll("[data-editar]").forEach((btn) => {
+    btn.addEventListener("click", () => abrirModalEditar(btn.dataset));
+  });
+  tabelaCorpo.querySelectorAll("[data-excluir]").forEach((btn) => {
+    btn.addEventListener("click", () => abrirModalExcluir(btn.dataset.excluir, btn.dataset.nome));
+  });
+}
+
+function linhaTabela(u) {
+  const s = SITUACOES[u.status] || SITUACOES.regular;
+  return `
+    <tr>
+      <td>
+        <div class="person">
+          <span>${escapeHtml(u.nome)}</span>
+          <span class="username">@${escapeHtml(u.username)} · ${u.tipo === "admin" ? "Administrador" : "Usuário"}</span>
+        </div>
+      </td>
+      <td><span class="badge ${u.status}"><span class="dot"></span>${s.rotulo}</span></td>
+      <td>${formatarData(u.atualizado_em)}</td>
+      <td>
+        <div class="row-actions">
+          <button class="btn-icon" title="Editar" data-editar
+            data-id="${u.id}" data-nome="${escapeAttr(u.nome)}" data-username="${escapeAttr(u.username)}"
+            data-tipo="${u.tipo}" data-status="${u.status}" data-observacao="${escapeAttr(u.observacao || "")}">✏️</button>
+          <button class="btn-icon" title="Excluir" data-excluir="${u.id}" data-nome="${escapeAttr(u.nome)}">🗑️</button>
+        </div>
+      </td>
+    </tr>`;
+}
+
+function abrirModalCriar() {
+  const formUsuario = document.getElementById("form-usuario");
+  formUsuario.reset();
+  document.getElementById("f-id").value = "";
+  document.getElementById("modal-titulo").textContent = "Novo usuário";
+  document.getElementById("modal-sub").textContent = "Preencha os dados abaixo para cadastrar uma nova pessoa.";
+  document.getElementById("hint-senha").textContent = "Mínimo de 4 caracteres.";
+  document.getElementById("f-senha").required = true;
+  document.getElementById("modal-usuario").classList.add("open");
+  document.getElementById("f-nome").focus();
+}
+
+function abrirModalEditar(ds) {
+  const formUsuario = document.getElementById("form-usuario");
+  formUsuario.reset();
+  document.getElementById("f-id").value = ds.id;
+  document.getElementById("f-nome").value = ds.nome;
+  document.getElementById("f-username").value = ds.username;
+  document.getElementById("f-tipo").value = ds.tipo;
+  document.getElementById("f-status").value = ds.status;
+  document.getElementById("f-observacao").value = ds.observacao || "";
+  document.getElementById("f-senha").required = false;
+
+  document.getElementById("modal-titulo").textContent = "Editar usuário";
+  document.getElementById("modal-sub").textContent = `Atualize os dados de ${ds.nome}.`;
+  document.getElementById("hint-senha").textContent = "Deixe em branco para manter a senha atual.";
+  document.getElementById("modal-usuario").classList.add("open");
+  document.getElementById("f-nome").focus();
+}
+
+function fecharModalUsuario() {
+  document.getElementById("modal-usuario").classList.remove("open");
+}
+
+async function salvarUsuario(ev, sessao) {
+  ev.preventDefault();
+  const id = document.getElementById("f-id").value;
+  const nome = document.getElementById("f-nome").value.trim();
+  const username = document.getElementById("f-username").value.trim();
+  const senha = document.getElementById("f-senha").value;
+  const tipo = document.getElementById("f-tipo").value;
+  const status = document.getElementById("f-status").value;
+  const observacao = document.getElementById("f-observacao").value.trim();
+
+  const btnSalvar = document.getElementById("btn-salvar-usuario");
+  btnSalvar.disabled = true;
+  btnSalvar.textContent = "Salvando...";
+
+  let resultado;
+  if (id) {
+    resultado = await supabaseClient.rpc("fn_admin_editar_usuario", {
+      p_token: sessao.token, p_id: id, p_nome: nome, p_username: username,
+      p_senha: senha || null, p_tipo: tipo, p_status: status, p_observacao: observacao,
+    });
+  } else {
+    resultado = await supabaseClient.rpc("fn_admin_criar_usuario", {
+      p_token: sessao.token, p_nome: nome, p_username: username,
+      p_senha: senha, p_tipo: tipo, p_status: status, p_observacao: observacao,
+    });
+  }
+
+  btnSalvar.disabled = false;
+  btnSalvar.textContent = "Salvar";
+
+  if (resultado.error) {
+    mostrarToast(mensagemDeErro(resultado.error, "Não foi possível salvar."), "error");
+    return;
+  }
+
+  mostrarToast(id ? "Usuário atualizado com sucesso." : "Usuário criado com sucesso.", "success");
+  fecharModalUsuario();
+  carregarResumo(sessao);
+  carregarLista(sessao);
+}
+
+let idParaExcluir = null;
+let nomeParaExcluir = null;
+
+function abrirModalExcluir(id, nome) {
+  idParaExcluir = id;
+  nomeParaExcluir = nome;
+  document.getElementById("excluir-nome").textContent = nome;
+  document.getElementById("modal-excluir").classList.add("open");
+}
+
+function fecharModalExcluir() {
+  document.getElementById("modal-excluir").classList.remove("open");
+  idParaExcluir = null;
+}
+
+async function confirmarExclusao(sessao) {
+  if (!idParaExcluir) return;
+  const btn = document.getElementById("btn-confirmar-excluir");
+  btn.disabled = true;
+  btn.textContent = "Excluindo...";
+
+  const { error } = await supabaseClient.rpc("fn_admin_excluir_usuario", { p_token: sessao.token, p_id: idParaExcluir });
+
+  btn.disabled = false;
+  btn.textContent = "Excluir";
+
+  if (error) {
+    mostrarToast(mensagemDeErro(error, "Não foi possível excluir."), "error");
+    return;
+  }
+
+  mostrarToast(`${nomeParaExcluir} foi excluído(a).`, "success");
+  fecharModalExcluir();
+  carregarResumo(sessao);
+  carregarLista(sessao);
+}
+
+function tratarErroSessao(error) {
+  mostrarToast(mensagemDeErro(error, "Ocorreu um erro."), "error");
+  if (error && /sessão|restrito/i.test(error.message || "")) {
+    Sessao.limpar();
+    setTimeout(() => mostrarView("login"), 1200);
+  }
+}
+
+// =====================================================================
+// INICIALIZAÇÃO GERAL
+// =====================================================================
+document.addEventListener("DOMContentLoaded", async () => {
+  aplicarTemaSalvo();
+  atualizarIconeTema();
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => btn.addEventListener("click", alternarTema));
+  document.querySelectorAll("[data-logout]").forEach((btn) => btn.addEventListener("click", fazerLogout));
+
+  initLogin();
+
+  const sessaoExistente = Sessao.obter();
+  if (sessaoExistente && sessaoExistente.token) {
+    if (sessaoExistente.tipo === "admin") {
+      await entrarComoAdmin();
+    } else {
+      await entrarComoUsuario();
+    }
+  } else {
+    mostrarView("login");
+  }
+});
+</script>
+</body>
+</html>
